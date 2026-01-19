@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DOT Data Reporting Training: OD40 & T100</title>
+    <style>
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; line-height: 1.6; color: #333; max-width: 900px; margin: 0 auto; padding: 20px; background-color: #f4f7f9; }
+        header { background: #003366; color: white; padding: 2rem; border-radius: 8px; margin-bottom: 20px; text-align: center; }
+        h2 { color: #003366; border-bottom: 2px solid #003366; padding-bottom: 10px; }
+        .card { background: white; padding: 20px; margin-bottom: 20px; border-radius: 8px; box-shadow: 0 2px 5px rgba(0,0,0,0.1); }
+        .rule-box { background: #fff3cd; border-left: 5px solid #ffc107; padding: 15px; margin: 15px 0; }
+        code { background: #eee; padding: 2px 5px; border-radius: 4px; font-weight: bold; }
+        table { width: 100%; border-collapse: collapse; margin-top: 10px; }
+        th, td { text-align: left; padding: 12px; border-bottom: 1px solid #ddd; }
+        th { background-color: #f2f2f2; }
+        .step { display: flex; align-items: flex-start; margin-bottom: 15px; }
+        .step-number { background: #003366; color: white; border-radius: 50%; width: 30px; height: 30px; display: flex; align-items: center; justify-content: center; margin-right: 15px; flex-shrink: 0; font-weight: bold; }
+        footer { text-align: center; font-size: 0.9em; color: #666; margin-top: 40px; }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>DOT Reporting Training Guide</h1>
+    <p>A Guide to Origin-Destination (O&D40) and T-100 Data Collection</p>
+</header>
+
+<div class="card">
+    <h2>1. The "40 Percent Rule" (Sampling Strategy)</h2>
+    <p>The DOT transitioned from a 10% quarterly sample to a <b>40% monthly sample</b> to improve data granularity. For a new hire, the most critical part is knowing <i>which</i> tickets to include in the report.</p>
+    
+    <div class="rule-box">
+        <strong>The Selection Rule:</strong> To achieve a valid 40% sample, you must collect every ticket where the <b>last digit</b> of the ticket number (or Record Identification Number) is: 
+        <br><br>
+        <center><code>0</code>, <code>2</code>, <code>7</code>, or <code>9</code></center>
+    </div>
+    
+    <p>If your system does not use standard ticket numbers, you must use a DOT-approved alternative method to ensure a random 40% distribution.</p>
+</div>
+
+<div class="card">
+    <h2>2. OD40 vs. T-100: What's the Difference?</h2>
+    <p>While both reports are submitted to the Bureau of Transportation Statistics (BTS), they serve different purposes:</p>
+    <table>
+        <tr>
+            <th>Feature</th>
+            <th>O&D40 Report</th>
+            <th>T-100 Report</th>
+        </tr>
+        <tr>
+            <td><b>Focus</b></td>
+            <td>Passenger Itinerary & Fares (Revenue)</td>
+            <td>Flight Capacity & Traffic (Operational)</td>
+        </tr>
+        <tr>
+            <td><b>Data Level</b></td>
+            <td>Market Level (Where they started/ended)</td>
+            <td>Segment Level (Each leg of the flight)</td>
+        </tr>
+        <tr>
+            <td><b>Frequency</b></td>
+            <td>Monthly (Due 45 days after month-end)</td>
+            <td>Monthly (Due 30 days after month-end)</td>
+        </tr>
+        <tr>
+            <td><b>Key Elements</b></td>
+            <td>Fares, Taxes, Full Itinerary, Dwell Time</td>
+            <td>Available Seats, Passengers, Cargo, Fuel</td>
+        </tr>
+    </table>
+</div>
+
+<div class="card">
+    <h2>3. Data Collection Steps</h2>
+    <div class="step">
+        <div class="step-number">1</div>
+        <div>
+            <strong>Identify Flown Lift:</strong> O&D data is reported when a ticket has been <i>recognized as flown</i> in the revenue accounting system.
+        </div>
+    </div>
+    <div class="step">
+        <div class="step-number">2</div>
+        <div>
+            <strong>Apply the 40% Filter:</strong> Filter the month's flown tickets for those ending in 0, 2, 7, or 9.
+        </div>
+    </div>
+    <div class="step">
+        <div class="step-number">3</div>
+        <div>
+            <strong>Categorize the Ticket:</strong> 
+            <ul>
+                <li><b>Category 1:</b> Your airline issued the ticket (Report everything).</li>
+                <li><b>Category 2:</b> Another airline issued it, but you are the <i>first lifting carrier</i> on the itinerary (Report it if the issuer isn't an O&D reporter).</li>
+            </ul>
+        </div>
+    </div>
+    <div class="step">
+        <div class="step-number">4</div>
+        <div>
+            <strong>Format & Validate:</strong> Files must be in <code>.CSV</code> format. Ensure the <b>RIN (Record Identification Number)</b> is sequential and includes your Carrier Code + Year + Month (e.g., <code>UA20260100000001</code>).
+        </div>
+    </div>
+</div>
+
+<div class="card">
+    <h2>4. Common Pitfalls</h2>
+    <ul>
+        <li><b>Surface Segments:</b> If a passenger takes a bus or train as part of the ticket, use code <code>BUS</code> or <code>TRN</code> for the operating carrier and <code>-1</code> for dwell time.</li>
+        <li><b>Tax Accuracy:</b> The "Total Amount" must include taxes. If taxes exceed $1,999, it usually triggers a flag and needs explanation.</li>
+        <li><b>T-100 Alignment:</b> The DOT uses T-100 data to validate OD40. If T-100 shows 10,000 passengers on a route, but OD40 only shows 1,000 (10% instead of 40%), you will receive a data quality warning.</li>
+    </ul>
+</div>
+
+<footer>
+    <p>Confidential Internal Training Document | Bureau of Transportation Statistics Compliance</p>
+</footer>
+
+</body>
+</html>
